@@ -1,0 +1,261 @@
+##############################################################
+# CHARACTER.GD
+##############################################################
+
+# This script handles TWO movement systems:
+# 1. Top-down movement (default)
+# 2. Platformer movement (activated in "new_map" scene)
+
+# ------------------------------------------------------------
+# GENERAL RULES
+# ------------------------------------------------------------
+# - Do NOT rename functions unless you update ALL references.
+# - Do NOT remove Global variables unless you know where they are used.
+# - Keep node names EXACT (AnimatedSprite2D, jump_audio, etc.)
+#   or the script will break.
+# - Always test BOTH movement modes after editing.
+
+# ------------------------------------------------------------
+# MOVEMENT SYSTEM
+# ------------------------------------------------------------
+# - top_down_movement() → used for map/exploration
+# - platformer_movement(delta) → used for platform levels
+# - Switching is automatic based on scene name ("new_map")
+
+# If you add new movement:
+# → Add it inside the correct function, NOT in _physics_process()
+
+# ------------------------------------------------------------
+# CONSTANTS (SAFE TO TWEAK)
+# ------------------------------------------------------------
+# SPEED → horizontal movement speed
+# JUMP_VELOCITY → jump strength (negative = upward)
+# WORLD_LIMIT → fall limit (player "dies" if exceeded)
+# BOOST_MULTIPLIER → used for special jump boost
+
+# Only adjust values, DO NOT change variable names.
+
+# ------------------------------------------------------------
+# ANIMATIONS
+# ------------------------------------------------------------
+# Required animation names:
+# - "idle"
+# - "walk_right"
+# - "walk_left"
+# - "walk_front"
+# - "walk_back"
+# - "jump"
+#
+# If you rename animations, update them here too.
+
+# ------------------------------------------------------------
+# INPUT ACTIONS (PROJECT SETTINGS → INPUT MAP)
+# ------------------------------------------------------------
+# Required inputs:
+# - move_right
+# - move_left
+# - move_up
+# - move_down
+# - jump
+# - flashlight_toggle
+#
+# If controls don’t work → check Input Map FIRST.
+
+# ------------------------------------------------------------
+# SCENE TRANSITIONS
+# ------------------------------------------------------------
+# Uses change_scene_to_file()
+# Make sure these scenes exist:
+# - res://scenes/map.tscn
+# - res://scenes/new_map.tscn
+# - res://scenes/house_interior.tscn
+# - res://scenes/cave_interior.tscn
+
+# ------------------------------------------------------------
+# GLOBAL VARIABLES (Global.gd)
+# ------------------------------------------------------------
+# Required variables:
+# - has_key
+# - has_flashlight
+# - has_torch
+# - player_spawn_position
+# - use_spawn_position
+#
+# Do NOT remove or rename these unless updating Global.gd.
+
+# ------------------------------------------------------------
+# AUDIO NODES (MUST EXIST IN SCENE)
+# ------------------------------------------------------------
+# - jump_audio
+# - hurt_audio
+
+# ------------------------------------------------------------
+# COMMON ERRORS & FIXES
+# ------------------------------------------------------------
+# Problem: Player not moving
+# → Check Input Map
+
+# Problem: Animations not playing
+# → Check animation names in AnimatedSprite2D
+
+# Problem: Scene not loading
+# → Check file path is correct
+
+# Problem: Player falls forever
+# → Adjust WORLD_LIMIT or check collision
+
+##############################################################
+# FLASHLIGHT.GD – GUIDELINES
+##############################################################
+
+# PURPOSE:
+# Gives player a flashlight ability when collected.
+
+# HOW IT WORKS:
+# - Detects Player collision
+# - Sets Global.has_flashlight = true
+# - Removes item from scene
+
+# REQUIREMENTS:
+# - Player name must be EXACTLY "Player"
+# - Global.gd must exist and be autoloaded
+
+# DO NOT:
+# - Remove queue_free() unless you want reusable items
+
+# NOTE:
+# This script only gives the item
+# The actual flashlight toggle is handled in character.gd
+
+##############################################################
+
+##############################################################
+# GAME_OVER.GD – GUIDELINES
+##############################################################
+
+# PURPOSE:
+# Handles Game Over screen and restart logic
+
+# FEATURES:
+# - Plays background music on load
+# - Button returns player to main map
+
+# REQUIREMENTS:
+# - Node "bgmusic" must exist
+# - Button must be connected to function
+
+# DO NOT:
+# - Change scene path unless updating project structure
+
+# NOTE:
+# You can add retry, quit, or animation here
+
+##############################################################
+
+##############################################################
+# GAME_STATE.GD – GUIDELINES (CORE SYSTEM)
+##############################################################
+
+# PURPOSE:
+# Central game manager (lives, respawn, game over)
+
+# THIS IS A CORE SCRIPT – DO NOT RANDOMLY EDIT
+
+# FEATURES:
+# - Tracks player lives
+# - Handles damage and falling
+# - Controls respawn system
+# - Updates GUI
+
+# GROUP SYSTEM:
+# - This node joins "GameState" group
+# - Other scripts communicate via call_group()
+
+# MAIN FUNCTIONS:
+# _hurt() → damage from hazards
+# _fell_off_map() → damage + teleport
+# set_checkpoint(pos) → update respawn location
+
+# REQUIREMENTS:
+# - Player must be in group "Player"
+# - GUI must be in group "GUI"
+
+# DO NOT:
+# - Remove group calls (breaks whole system)
+# - Rename functions unless updating ALL scripts
+
+# GAME OVER:
+# - When lives reach 0 → resets lives and loads GameOver scene
+
+##############################################################
+
+##############################################################
+# HAZARD.GD – GUIDELINES
+##############################################################
+
+# PURPOSE:
+# Damages player when touching hazards (spikes, traps)
+
+# FEATURES:
+# - Reduces life
+# - Plays hurt sound
+# - Applies knockback
+# - Has cooldown to prevent spam damage
+
+# REQUIREMENTS:
+# - Player must have "hurt_audio" node
+# - GameState group must exist
+
+# IMPORTANT:
+# can_hurt prevents instant repeated damage
+
+# DO NOT:
+# - Remove cooldown unless you want instant death
+
+##############################################################
+
+##############################################################
+# JUMP_PAD.GD – GUIDELINES
+##############################################################
+
+# PURPOSE:
+# Launches player upward (like a trampoline)
+
+# HOW IT WORKS:
+# - Detects Player
+# - Directly modifies velocity
+
+# REQUIREMENTS:
+# - Player must have "velocity"
+# - Player must use CharacterBody2D
+
+# DO NOT:
+# - Change velocity logic unless you understand physics
+
+# OPTIONAL:
+# - Add animation or sound for feedback
+
+##############################################################
+
+##############################################################
+# GLOBAL.GD – GUIDELINES (AUTOLOAD)
+##############################################################
+
+# PURPOSE:
+# Stores shared game data across scenes
+
+# VARIABLES:
+# - lives → player health
+# - player_spawn_position → respawn location
+# - use_spawn_position → flag for respawn
+# - has_key → unlock doors
+# - has_flashlight / has_torch → light system
+
+# IMPORTANT:
+# This script should be set as AUTOLOAD
+
+# DO NOT:
+# - Reset variables randomly (affects whole game)
+# - Rename variables without updating all scripts
+
+##############################################################

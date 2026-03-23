@@ -1,0 +1,170 @@
+##############################################################
+PROJECT SETUP CHECKLIST (READ THIS FIRST)
+##############################################################
+
+If the game is NOT working, 90% of the time it’s because
+something here was skipped. Follow EVERYTHING.
+
+---
+
+1. IMPORT PROJECT PROPERLY
+
+---
+
+* Open Godot
+* Click "Import"
+* Select the project folder (NOT individual files)
+* Open the project
+
+---
+
+2. SET GLOBAL.GD AS AUTOLOAD (VERY IMPORTANT)
+
+---
+
+* Go to Project → Project Settings → Autoload
+* Add Global.gd
+* Name it EXACTLY: Global
+
+If you skip this → flashlight, key, and spawn WILL break
+
+---
+
+3. CHECK INPUT MAP (CONTROLS)
+
+---
+
+Go to Project → Project Settings → Input Map
+
+Make sure these exist:
+
+move_right
+move_left
+move_up
+move_down
+jump
+flashlight_toggle
+
+If missing → ADD THEM manually
+
+---
+
+4. CHECK PLAYER NODE NAME
+
+---
+
+* Player node MUST be named EXACTLY:
+  Player
+
+NOT:
+player
+PLAYER
+Player1
+
+If wrong → hazards, checkpoints, items WON'T work
+
+---
+
+5. CHECK NODE STRUCTURE (VERY IMPORTANT)
+
+---
+
+Inside Player scene, make sure these nodes exist:
+
+* AnimatedSprite2D
+* jump_audio
+* hurt_audio
+* PointLight2D
+
+If missing → animations, sound, or flashlight WILL break
+
+---
+
+6. CHECK GROUPS
+
+---
+
+Select nodes and assign groups:
+
+GameState node:
+→ Add to group: GameState
+
+Player node:
+→ Add to group: Player
+
+GUI node:
+→ Add to group: GUI
+
+If groups are missing → system WON’T communicate
+
+---
+
+7. CHECK SCENE FILE PATHS
+
+---
+
+Make sure these scenes exist:
+
+res://scenes/map.tscn
+res://scenes/new_map.tscn
+res://scenes/house_interior.tscn
+res://scenes/cave_interior.tscn
+res://scenes/GameOver.tscn
+
+If renamed → update paths in scripts
+
+---
+
+8. CONNECT SIGNALS
+
+---
+
+Make sure Area2D signals are connected:
+
+checkpoint.gd
+→ body_entered → _checkpoint_on_body_entered
+
+hazard.gd
+→ body_entered → _spike_on_body_entered
+
+flashlight.gd
+→ body_entered → _on_area_2d_body_entered
+
+jump_pad.gd
+→ body_entered → _on_body_entered
+
+If not connected → NOTHING will trigger
+
+---
+
+9. COMMON PROBLEMS & FIXES
+
+---
+
+Problem: Player not moving
+→ Check Input Map
+
+Problem: No damage from spikes
+→ Check Player name + GameState group
+
+Problem: Checkpoint not saving
+→ Check signal connection
+
+Problem: Flashlight not working
+→ Check Global autoload
+
+Problem: Game crashes on load
+→ Check missing nodes (audio, sprite, etc.)
+
+---
+
+10. FINAL RULE
+
+---
+
+If something breaks:
+UNDO YOUR LAST CHANGE FIRST 😅
+
+##############################################################
+END OF CHECKLIST
+##############################################################

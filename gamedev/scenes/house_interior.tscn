@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://dejp0wghnhhk7"]
+
+[ext_resource type="Texture2D" uid="uid://idgiyehxh1lw" path="res://assets/wendelassets/house1_interior.png" id="1_6r7l5"]
+[ext_resource type="PackedScene" uid="uid://ygb1mjwanu3x" path="res://scenes/player.tscn" id="2_6po8i"]
+[ext_resource type="PackedScene" uid="uid://dycnpbfr3hked" path="res://scenes/flashlight.tscn" id="3_6r7l5"]
+
+[sub_resource type="GDScript" id="GDScript_6po8i"]
+script/source = "extends Area2D
+
+@export var outside_scene_path := \"res://scenes/map.tscn\"
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name != \"Player\":
+		return
+
+	Global.next_spawn_id = \"Spawn_House1_Outside\"
+	get_tree().change_scene_to_file(outside_scene_path)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crhmn"]
+size = Vector2(243.53125, 102.5)
+
+[node name="house interior" type="Node"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-31.999998, 38)
+scale = Vector2(0.125, 0.125)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+scale = Vector2(1.76, 1.76)
+texture = ExtResource("1_6r7l5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(-224.00002, -568)
+polygon = PackedVector2Array(-512, 1016, -88, 1040, -24, 1264, -624, 1216, -674, -322, 74, -322, 77, -413, 396, -409, 394, -323, 637, -310, 1128, -272, 1192, 1336, 752, 1344, 424, 1272, 376, 1016, 920, 1040, 896, 712, 944, 488, 936, -80, 680, -152, 544, -104, 464, -112, 384.375, -175, 75, -156.25, 75, -178.125, -235, -179, -240.625, -75, -265.625, -62.5, -384.375, -68.75, -383, 4, -396.875, 75, -450, 75, -543.75, 75)
+
+[node name="Player" parent="." instance=ExtResource("2_6po8i")]
+position = Vector2(-50, 67)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(-99, 167)
+scale = Vector2(0.125, 0.125)
+script = SubResource("GDScript_6po8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(526.2344, -432)
+shape = SubResource("RectangleShape2D_crhmn")
+
+[node name="Flashlight" parent="." instance=ExtResource("3_6r7l5")]
+position = Vector2(10, 21)
+scale = Vector2(0.035, 0.035)
+
+[connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]

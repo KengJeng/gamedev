@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://f6v2u1g2x5cp"]
+
+[ext_resource type="Texture2D" uid="uid://bu2ifnlbqwwqo" path="res://assets/grass_bg.png" id="1_paxxb"]
+[ext_resource type="PackedScene" uid="uid://dpremgc0gg4gw" path="res://scenes/player.tscn" id="2_gldc4"]
+[ext_resource type="Script" uid="uid://cvuwwt47vobt8" path="res://scenes/house.gd" id="3_2klcf"]
+[ext_resource type="PackedScene" uid="uid://cnjmipaeu0oga" path="res://scenes/house.tscn" id="3_gldc4"]
+[ext_resource type="PackedScene" uid="uid://c5jm7r068ygvj" path="res://scenes/cave.tscn" id="4_0cso3"]
+
+[node name="map" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(512, 512)
+
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_paxxb")
+stretch_mode = 1
+
+[node name="house" parent="." instance=ExtResource("3_gldc4")]
+position = Vector2(618, 559)
+scale = Vector2(3.435, 3.435)
+script = ExtResource("3_2klcf")
+
+[node name="Spawn_House1_Outside" type="Marker2D" parent="house"]
+position = Vector2(-7.8602624, 38.71907)
+
+[node name="cave" parent="." instance=ExtResource("4_0cso3")]
+position = Vector2(349, 178.99998)
+scale = Vector2(3.785, 3.785)
+
+[node name="Spawn_Cave_Outside" type="Marker2D" parent="cave"]
+position = Vector2(1.5852048, 23.249676)
+
+[node name="Player" parent="." instance=ExtResource("2_gldc4")]
+position = Vector2(295, 426.99997)
+scale = Vector2(2.84, 2.84)
+
+[connection signal="body_entered" from="house" to="Player" method="_on_house_body_entered"]
+[connection signal="body_entered" from="cave" to="Player" method="_on_cave_body_entered"]

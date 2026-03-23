@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://f6v2u1g2x5cp"]
+
+[ext_resource type="Script" uid="uid://ds2j4qfsmqtv4" path="res://scripts/map.gd" id="1_2lpho"]
+[ext_resource type="Texture2D" uid="uid://bu2ifnlbqwwqo" path="res://assets/grass_bg.png" id="1_paxxb"]
+[ext_resource type="PackedScene" uid="uid://dpremgc0gg4gw" path="res://scenes/player.tscn" id="2_gldc4"]
+[ext_resource type="PackedScene" uid="uid://cnjmipaeu0oga" path="res://scenes/house.tscn" id="3_gldc4"]
+[ext_resource type="PackedScene" uid="uid://c5jm7r068ygvj" path="res://scenes/cave.tscn" id="4_0cso3"]
+[ext_resource type="PackedScene" uid="uid://bts8h6bb7vna4" path="res://scenes/key.tscn" id="6_2lpho"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lpho"]
+size = Vector2(105, 22.75)
+
+[node name="map" type="Node2D"]
+script = ExtResource("1_2lpho")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+texture_filter = 2
+texture_repeat = 2
+motion_mirroring = Vector2(512, 512)
+
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_paxxb")
+stretch_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("2_gldc4")]
+position = Vector2(354, 524.99994)
+scale = Vector2(2.84, 2.84)
+
+[node name="Key" parent="." instance=ExtResource("6_2lpho")]
+position = Vector2(352.99997, 599)
+scale = Vector2(3.395, 3.395)
+
+[node name="house" parent="." instance=ExtResource("3_gldc4")]
+position = Vector2(618, 559)
+scale = Vector2(3.435, 3.435)
+
+[node name="cave" parent="." instance=ExtResource("4_0cso3")]
+position = Vector2(348, 337)
+scale = Vector2(3.785, 3.785)
+
+[node name="secret" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="secret"]
+position = Vector2(179, 688)
+shape = SubResource("RectangleShape2D_2lpho")
+
+[connection signal="body_entered" from="house" to="Player" method="_on_house_body_entered"]
+[connection signal="body_entered" from="cave" to="Player" method="_on_cave_body_entered"]
+[connection signal="body_entered" from="secret" to="Player" method="_on_secret_body_entered"]

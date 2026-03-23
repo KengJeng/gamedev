@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://f6v2u1g2x5cp"]
+
+[ext_resource type="Script" uid="uid://ds2j4qfsmqtv4" path="res://scripts/map.gd" id="1_2lpho"]
+[ext_resource type="Texture2D" uid="uid://bu2ifnlbqwwqo" path="res://assets/grass_bg.png" id="2_blm8a"]
+[ext_resource type="PackedScene" uid="uid://ygb1mjwanu3x" path="res://scenes/Player.tscn" id="2_gldc4"]
+[ext_resource type="PackedScene" uid="uid://cnjmipaeu0oga" path="res://scenes/house.tscn" id="3_gldc4"]
+[ext_resource type="PackedScene" uid="uid://c5jm7r068ygvj" path="res://scenes/cave.tscn" id="4_0cso3"]
+[ext_resource type="PackedScene" uid="uid://bts8h6bb7vna4" path="res://scenes/key.tscn" id="6_2lpho"]
+[ext_resource type="Texture2D" uid="uid://b3mvx6sl3kcmc" path="res://assets/hole.png" id="11_mlgqr"]
+[ext_resource type="Texture2D" uid="uid://c6yybeepi70k3" path="res://assets/portal1.webp" id="12_wslke"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lpho"]
+size = Vector2(80, 44.171875)
+
+[node name="map" type="Node2D"]
+script = ExtResource("1_2lpho")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(512, 512)
+
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_blm8a")
+stretch_mode = 1
+
+[node name="Hole" type="Sprite2D" parent="."]
+position = Vector2(646, 356)
+scale = Vector2(0.40089646, 0.40089652)
+texture = ExtResource("11_mlgqr")
+
+[node name="Player" parent="." instance=ExtResource("2_gldc4")]
+position = Vector2(402, 459)
+
+[node name="Key" parent="." instance=ExtResource("6_2lpho")]
+z_index = 2
+position = Vector2(501, 614)
+scale = Vector2(0.065, 0.065)
+
+[node name="house" parent="." instance=ExtResource("3_gldc4")]
+position = Vector2(528, 536)
+
+[node name="cave" parent="." instance=ExtResource("4_0cso3")]
+position = Vector2(352.00003, 355)
+scale = Vector2(2.58, 2.58)
+
+[node name="secret" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="secret"]
+position = Vector2(659, 368)
+shape = SubResource("RectangleShape2D_2lpho")
+
+[node name="Portal1" type="Sprite2D" parent="."]
+position = Vector2(321.00003, 584.00006)
+scale = Vector2(0.06556128, 0.06556128)
+texture = ExtResource("12_wslke")
+
+[connection signal="body_entered" from="house" to="Player" method="_on_house_body_entered"]
+[connection signal="body_entered" from="cave" to="Player" method="_on_cave_body_entered"]
+[connection signal="body_entered" from="secret" to="Player" method="_on_secret_body_entered"]

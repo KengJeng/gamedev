@@ -1,0 +1,90 @@
+[gd_scene load_steps=9 format=3 uid="uid://gptbsfthuoym"]
+
+[ext_resource type="Script" uid="uid://orxuq71otjdd" path="res://scripts/torch.gd" id="1_d4v33"]
+[ext_resource type="Texture2D" uid="uid://sw4rkq0k8x8t" path="res://assets/items/torch.png" id="2_my26j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yk2u2"]
+size = Vector2(188, 231)
+
+[sub_resource type="Animation" id="Animation_fttkb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yk2u2"]
+resource_name = "key_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.73333335, 1),
+"transitions": PackedFloat32Array(0.27739242, 2.3784149, 2.3784149),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.975, 1.975), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_die"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wy8tx"]
+_data = {
+&"RESET": SubResource("Animation_fttkb"),
+&"key_animation": SubResource("Animation_yk2u2")
+}
+
+[sub_resource type="Gradient" id="Gradient_my26j"]
+offsets = PackedFloat32Array(0.0330033, 0.28382838, 0.71947193)
+colors = PackedColorArray(1, 0.8235294, 0.2509804, 1, 1, 0.5686275, 0.3882353, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o2tjn"]
+gradient = SubResource("Gradient_my26j")
+fill = 1
+fill_from = Vector2(0.50427353, 0.47435898)
+
+[node name="Torch" type="Node2D"]
+script = ExtResource("1_d4v33")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-11, -23.5)
+shape = SubResource("RectangleShape2D_yk2u2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_my26j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wy8tx")
+}
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(-36.99994, -144.00006)
+scale = Vector2(35.29883, 35.924435)
+texture = SubResource("GradientTexture2D_o2tjn")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bl8ym6e5f0k1a"]
+
+[ext_resource type="Script" uid="uid://7ted8g7dsh6u" path="res://scripts/checkpoint.gd" id="1_yyywg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xam77"]
+size = Vector2(15, 16)
+
+[node name="Checkpoint" type="Area2D"]
+collision_mask = 3
+script = ExtResource("1_yyywg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 1
+shape = SubResource("RectangleShape2D_xam77")
+
+[connection signal="body_entered" from="." to="." method="_checkpoint_on_body_entered"]

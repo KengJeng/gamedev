@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3 uid="uid://hj3swcu2d8w8"]
+
+[ext_resource type="Script" uid="uid://c52greil4hsep" path="res://scripts/game_over.gd" id="1_gijjb"]
+[ext_resource type="Texture2D" uid="uid://b6ucbmat37gw3" path="res://assets/Background/Pink.png" id="2_gijjb"]
+[ext_resource type="FontFile" uid="uid://yigny3s47sk3" path="res://assets/pixelFont-7-8x14-sproutLands.ttf" id="3_0winm"]
+[ext_resource type="Texture2D" uid="uid://d3ogpjxep1krd" path="res://assets/Buttons/Restart.png" id="4_j3qfp"]
+[ext_resource type="AudioStream" uid="uid://ch06s7vabrv3t" path="res://assets/sfx/GameOver3.wav" id="5_gijjb"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gijjb")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gijjb")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -69.0
+offset_right = -1.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31367713, 0.20059723, 0.12528402, 1)
+theme_override_fonts/font = ExtResource("3_0winm")
+theme_override_font_sizes/font_size = 49
+text = "Game Over! Try Again?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = 59.0
+offset_right = 5.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.32, 3.32)
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_j3qfp")
+
+[node name="bgmusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_gijjb")
+
+[connection signal="pressed" from="HBoxContainer/TextureButton" to="." method="_on_texture_button_pressed"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnjmipaeu0oga"]
+
+[ext_resource type="Texture2D" uid="uid://dvy7j07xxr2eg" path="res://assets/house1.png" id="1_d7po0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtlar"]
+size = Vector2(18.523254, 7.331396)
+
+[node name="house" type="Area2D"]
+scale = Vector2(1.075, 1.075)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("1_d7po0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 21.395348)
+shape = SubResource("RectangleShape2D_qtlar")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(-5.581395, -16.744186)
+polygon = PackedVector2Array(-11.162791, 22.32558, -10.232558, 33.488373, -11.162791, 40.930233, -21.395348, 41.860466, -34.418606, 40.930233, -45.581394, 37.2093, -49.302326, -27.906975, -9.302325, -46.511627, 20.465115, -41.860462, 49.302322, -27.906975, 52.09302, 17.67442, 55.81395, 46.511627, 47.441856, 45.581394, 34.418602, 46.511627, 22.32558, 42.790695, 22.32558, 21.39535)

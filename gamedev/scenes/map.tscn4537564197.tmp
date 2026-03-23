@@ -1,0 +1,213 @@
+[gd_scene load_steps=11 format=3 uid="uid://f6v2u1g2x5cp"]
+
+[ext_resource type="Script" uid="uid://ds2j4qfsmqtv4" path="res://scripts/map.gd" id="1_2lpho"]
+[ext_resource type="Texture2D" uid="uid://bu2ifnlbqwwqo" path="res://assets/grass_bg.png" id="1_paxxb"]
+[ext_resource type="PackedScene" uid="uid://dpremgc0gg4gw" path="res://scenes/player.tscn" id="2_gldc4"]
+[ext_resource type="PackedScene" uid="uid://cnjmipaeu0oga" path="res://scenes/house.tscn" id="3_gldc4"]
+[ext_resource type="PackedScene" uid="uid://c5jm7r068ygvj" path="res://scenes/cave.tscn" id="4_0cso3"]
+[ext_resource type="PackedScene" uid="uid://bts8h6bb7vna4" path="res://scenes/key.tscn" id="6_2lpho"]
+[ext_resource type="Texture2D" uid="uid://dosssl12qqvke" path="res://assets/tile/Terrain (16x16).png" id="7_nakos"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lpho"]
+size = Vector2(45.75, 40.6875)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jh32y"]
+texture = ExtResource("7_nakos")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+19:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+19:2/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+17:4/0 = 0
+18:4/0 = 0
+19:4/0 = 0
+20:4/0 = 0
+21:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+17:5/0 = 0
+18:5/0 = 0
+19:5/0 = 0
+20:5/0 = 0
+21:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+17:6/0 = 0
+18:6/0 = 0
+19:6/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+17:8/0 = 0
+18:8/0 = 0
+19:8/0 = 0
+20:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+20:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+18:10/0 = 0
+19:10/0 = 0
+20:10/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_be0no"]
+sources/0 = SubResource("TileSetAtlasSource_jh32y")
+
+[node name="map" type="Node2D"]
+script = ExtResource("1_2lpho")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+texture_filter = 2
+texture_repeat = 2
+motion_mirroring = Vector2(512, 512)
+
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_paxxb")
+stretch_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("2_gldc4")]
+position = Vector2(414, 532)
+scale = Vector2(2.84, 2.84)
+
+[node name="Key" parent="." instance=ExtResource("6_2lpho")]
+position = Vector2(352.99997, 599)
+scale = Vector2(3.395, 3.395)
+
+[node name="house" parent="." instance=ExtResource("3_gldc4")]
+position = Vector2(618, 559)
+scale = Vector2(3.435, 3.435)
+
+[node name="cave" parent="." instance=ExtResource("4_0cso3")]
+position = Vector2(348, 337)
+scale = Vector2(3.785, 3.785)
+
+[node name="secret" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="secret"]
+position = Vector2(561, 400)
+shape = SubResource("RectangleShape2D_2lpho")
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_be0no")
+format = 2
+layer_0/tile_data = PackedInt32Array(1572897, 0, 5, 1638433, 0, 5, 1703969, 0, 6, 1572898, 65536, 5, 1638434, 65536, 5, 1703970, 65536, 6, 1572899, 65536, 5, 1638435, 65536, 5, 1703971, 65536, 6, 1507362, 65536, 4, 1507363, 65536, 4, 1507364, 131072, 4, 1572900, 131072, 5, 1638436, 131072, 5, 1507361, 0, 4, 1703972, 131072, 6, 3342356, 0, 8, 3407892, 0, 9, 3342357, 65536, 8, 3407893, 65536, 9, 3473430, 65536, 9, 3538966, 65536, 10, 3473431, 131072, 9, 3538967, 131072, 10, 3342358, 65536, 8, 3407894, 65536, 9, 3342359, 131072, 8, 3407895, 131072, 9, 3473428, 0, 9, 3538964, 0, 10, 3473429, 65536, 9, 3538965, 65536, 10)
+
+[node name="back" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="back"]
+
+[connection signal="body_entered" from="house" to="Player" method="_on_house_body_entered"]
+[connection signal="body_entered" from="cave" to="Player" method="_on_cave_body_entered"]
+[connection signal="body_entered" from="secret" to="Player" method="_on_secret_body_entered"]

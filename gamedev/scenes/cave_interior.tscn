@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://cd71qp34u3hbf"]
+
+[ext_resource type="Texture2D" uid="uid://t4lohvkg3616" path="res://assets/cave interior.png" id="2_065bo"]
+[ext_resource type="PackedScene" uid="uid://ygb1mjwanu3x" path="res://scenes/player.tscn" id="3_065bo"]
+[ext_resource type="PackedScene" uid="uid://cgboo8j7og2sy" path="res://scenes/cave1.tscn" id="3_hw7p6"]
+[ext_resource type="PackedScene" uid="uid://gptbsfthuoym" path="res://scenes/torch.tscn" id="4_hw7p6"]
+
+[node name="cave_interior" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(512, 512)
+
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_065bo")
+stretch_mode = 1
+
+[node name="cave1" parent="." instance=ExtResource("3_hw7p6")]
+position = Vector2(447.99997, 369)
+scale = Vector2(3.795, 3.795)
+
+[node name="Player" parent="." instance=ExtResource("3_065bo")]
+position = Vector2(452, 470.99997)
+scale = Vector2(2.035, 2.035)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(438, 425)
+scale = Vector2(1.6738281, 1.6738281)
+texture = ExtResource("2_065bo")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Sprite2D"]
+color = Color(0.06879827, 0.06879828, 0.06879828, 1)
+
+[node name="Torch" parent="." instance=ExtResource("4_hw7p6")]
+position = Vector2(447, 554)
+scale = Vector2(0.075, 0.075)
+
+[connection signal="body_entered" from="cave1" to="Player" method="_on_cave_1_body_entered"]

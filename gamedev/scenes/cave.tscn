@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5jm7r068ygvj"]
+
+[ext_resource type="Texture2D" uid="uid://bq4111wmv5wxb" path="res://assets/cave2.png" id="1_w6v1y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2l0f"]
+size = Vector2(10, 6)
+
+[node name="cave" type="Area2D"]
+scale = Vector2(1.06, 1.06)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.122641, 3.2075472)
+scale = Vector2(0.108490564, 0.11603774)
+texture = ExtResource("1_w6v1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 12)
+shape = SubResource("RectangleShape2D_w2l0f")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-10, 18, -17, 18, -24, 14, -24, 8, -22, 4, -23, -2, -16, -11, 17, -12, 23, 5, 25, 11, 23, 15, 23, 18, 17, 20, 13, 20, 8, 16, 8, 5, 8, 5, 6, 3, -5, 3, -7, 6, -6, 16)
